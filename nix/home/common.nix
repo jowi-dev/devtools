@@ -97,8 +97,15 @@ in
     OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS = "true";
   };
 
-  # Register thatch with Claude Code (MCP server, hooks, CLAUDE.md block,
-  # skills) on every activation, so a rebuild — `make switch` here, or
+  # Register thatch with Claude Code on every activation. `--plugin` installs
+  # the plugin regime (sysread/thatch PR 24, under QA): it generates
+  # ~/.claude/thatch-plugin (bundled MCP server + mod) and REMOVES the hook
+  # regime's settings hooks, CLAUDE.md block, and standalone MCP entry. Plain
+  # `thatch setup --claude --global` would flip it back to the hook regime,
+  # so drop `--plugin` here (and in the Makefile) to return to hooks. The
+  # plugin only loads via `claude --plugin-dir`; see the fish `claude`
+  # wrapper below. Original rationale for running setup here: register thatch
+  # (MCP server, hooks, CLAUDE.md block, skills) on every activation, so a rebuild — `make switch` here, or
   # `nixos-rebuild` on hosts importing this module — leaves it working.
   # `thatch setup` is idempotent: it upserts its marked CLAUDE.md block,
   # replaces its own hooks in settings.json, and skips MCP registration when
@@ -118,8 +125,8 @@ in
           run chmod u+w "$f"
         fi
       done
-      run --quiet thatch setup --claude --global \
-        || warnEcho "thatch setup failed — run 'thatch setup --claude --global' manually"
+      run --quiet thatch setup --claude --plugin --global \
+        || warnEcho "thatch setup failed — run 'thatch setup --claude --plugin --global' manually"
     '');
 
   # Neovim — most plugins come from nixpkgs (pkgs.vimPlugins below). Two are
@@ -213,6 +220,18 @@ in
       jwn = "j work new";
     };
     interactiveShellInit = ''
+      # thatch plugin QA (sysread/thatch PR 24): a --plugin-dir plugin has no
+      # persistent install, so load it on every launch while it exists.
+      # Remove with the thatch flake input's branch pin once the PR merges.
+      function claude --wraps claude --description 'claude with the thatch plugin loaded'
+        set -l plugin "$HOME/.claude/thatch-plugin"
+        if test -d "$plugin"
+          command claude --plugin-dir "$plugin" $argv
+        else
+          command claude $argv
+        end
+      end
+
       # direnv — auto-activate Nix shells
       if command -sq direnv
         direnv hook fish | source

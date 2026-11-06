@@ -162,7 +162,7 @@ thatch:
 		exit 0; \
 	fi; \
 	echo "⚙️  Running thatch setup for Claude Code..."; \
-	thatch setup --claude --global || echo "⚠️  thatch setup failed — run manually: thatch setup --claude --global"
+	thatch setup --claude --plugin --global || echo "⚠️  thatch setup failed — run manually: thatch setup --claude --plugin --global"
 
 clean:
 	dune clean && rm -f j

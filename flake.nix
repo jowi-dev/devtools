@@ -11,7 +11,9 @@
 
     tskmstr.url = "github:jowi-dev/tskmstr";
 
-    thatch.url = "github:sysread/thatch";
+    # Pinned to the claude-plugin-regime branch (sysread/thatch PR 24) for QA of
+    # the Claude Code plugin. Revert to "github:sysread/thatch" once it merges.
+    thatch.url = "github:sysread/thatch/claude-plugin-regime";
 
     vdiff-nvim = {
       url = "github:jowi-dev/vdiff.nvim";

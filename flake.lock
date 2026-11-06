@@ -200,15 +200,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1793821549,
-        "narHash": "sha256-QrZYokq8KTh6qPSzByHWEVmq2kByrQMCNd6oYuMI/q4=",
+        "lastModified": 1793899746,
+        "narHash": "sha256-G8LU3Fq3rXQaTQnvab6EeMulMARztGoUqgVyN3WryqQ=",
         "owner": "sysread",
         "repo": "thatch",
-        "rev": "c034bc4bd6131ba29ae526d10ab0711150dfa991",
+        "rev": "6259663e909d051fe0f65b5d4c81b69bb81928fe",
         "type": "github"
       },
       "original": {
         "owner": "sysread",
+        "ref": "claude-plugin-regime",
         "repo": "thatch",
         "type": "github"
       }
