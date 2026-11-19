@@ -223,12 +223,19 @@ in
       # thatch plugin QA (sysread/thatch PR 24): a --plugin-dir plugin has no
       # persistent install, so load it on every launch while it exists.
       # Remove with the thatch flake input's branch pin once the PR merges.
+      #
+      # TMPDIR is pinned to the per-user macOS temp dir because direnv'd nix
+      # devshells set a per-shell TMPDIR (…/T/nix-shell.XXXX). thatch derives
+      # its embed-daemon socket from os.tmpdir(), so without this every
+      # devshell spawns its own daemon (and its own copy of the ONNX model)
+      # instead of sharing one.
       function claude --wraps claude --description 'claude with the thatch plugin loaded'
         set -l plugin "$HOME/.claude/thatch-plugin"
+        set -l tmp (getconf DARWIN_USER_TEMP_DIR 2>/dev/null; or echo /tmp)
         if test -d "$plugin"
-          command claude --plugin-dir "$plugin" $argv
+          env TMPDIR=$tmp claude --plugin-dir "$plugin" $argv
         else
-          command claude $argv
+          env TMPDIR=$tmp claude $argv
         end
       end
 
