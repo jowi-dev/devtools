@@ -141,11 +141,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1790187330,
-        "narHash": "sha256-N+frQ1FEFV+OvwEhmpijyy6H9jc4G5X7XKQNUXqXK/Q=",
+        "lastModified": 1795113584,
+        "narHash": "sha256-oR+kvTc7j3Z8cgYIh/6lRm/bd2J8s5H9H+vB7RJ8HUQ=",
         "owner": "jowi-dev",
         "repo": "pckr",
-        "rev": "b127302f07f6515ee813d6df60dfff6193416d54",
+        "rev": "8f83479d87f29270243dd569aa58eb12b8ed738a",
         "type": "github"
       },
       "original": {
@@ -200,16 +200,15 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1793899746,
-        "narHash": "sha256-G8LU3Fq3rXQaTQnvab6EeMulMARztGoUqgVyN3WryqQ=",
+        "lastModified": 1794938401,
+        "narHash": "sha256-lYdzTrcosukvFs6lCPhf1neFbxlJ6IMdBnxlHuCk6AQ=",
         "owner": "sysread",
         "repo": "thatch",
-        "rev": "6259663e909d051fe0f65b5d4c81b69bb81928fe",
+        "rev": "b247033c15643c9a32af9eb878d92a4e2313e7cb",
         "type": "github"
       },
       "original": {
         "owner": "sysread",
-        "ref": "claude-plugin-regime",
         "repo": "thatch",
         "type": "github"
       }
@@ -220,11 +219,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1794362768,
-        "narHash": "sha256-n1+OdQezzse3BtdJBrEdVseOjrrmmSCbBJOXDamojZs=",
+        "lastModified": 1795114117,
+        "narHash": "sha256-wdB7G6qL7xT0HeFYpYMvT18ZRMmZWJDELkYKNNttrC8=",
         "owner": "jowi-dev",
         "repo": "tskmstr",
-        "rev": "c298228768f73de49da41565b9e01647666b7ff9",
+        "rev": "23db3e198cb00f13cf52ee80a9b3df27dcdeb9b2",
         "type": "github"
       },
       "original": {

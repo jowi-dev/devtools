@@ -33,7 +33,7 @@ let
   # copy the "got:" hash from the error over the matching entry below.
   thatchDepsHash = {
     x86_64-linux = "sha256-qK637FdPHnOdj/GEN/Ws8X8XWk+dLmiRTr5o6mzJ8qo=";
-    aarch64-darwin = "sha256-0SP015i/O2QKvAJPA/GJPUf1HARYLtiQ1J9vGtwWfsI=";
+    aarch64-darwin = "sha256-A5M5TPkY4l5QAQAhi6r6AMNfrTOOlJed8HbcxI1OYMg=";
   };
   thatchPackages = lib.warnIf (thatch == null)
     "thatch not provided (imported without extraSpecialArgs) — omitting it from home.packages"
