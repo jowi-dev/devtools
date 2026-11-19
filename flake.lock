@@ -200,15 +200,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1794938401,
-        "narHash": "sha256-lYdzTrcosukvFs6lCPhf1neFbxlJ6IMdBnxlHuCk6AQ=",
+        "lastModified": 1795119817,
+        "narHash": "sha256-JFcW+sv4W+XWgTakArDDsBgzZ7UkUam17A8czqjNawI=",
         "owner": "sysread",
         "repo": "thatch",
-        "rev": "b247033c15643c9a32af9eb878d92a4e2313e7cb",
+        "rev": "7a71e90f5db60593be2adbb8f7335ec3580cf8d3",
         "type": "github"
       },
       "original": {
         "owner": "sysread",
+        "ref": "issue-26-embed-daemon",
         "repo": "thatch",
         "type": "github"
       }
