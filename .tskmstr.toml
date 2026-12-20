@@ -13,3 +13,6 @@ repo = "."
 # origin/HEAD symbolic ref was never set has nothing for resolve_base to
 # fall back to, and the lane run fails preflight.
 base_branch = "main"
+# A relative prompt_file resolves against the lane's repo root, so the
+# prompt is versioned here instead of relying on ~/.claude/prompts/.
+prompt_file = ".tskmstr/prompts/devtools-lane.md"
