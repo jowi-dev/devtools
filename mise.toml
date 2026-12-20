@@ -2,7 +2,7 @@
 erlang = "latest"
 elixir = "latest"
 #elixir-ls = "latest"
-ocaml = "latest"
+#ocaml = "latest"
 
 # Expert - Official Elixir Language Server
 [tools."http:expert"]
