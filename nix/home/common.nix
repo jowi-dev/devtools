@@ -1,8 +1,8 @@
-# `tskmstr`, `thatch`, `vdiff-nvim`, `vdiff`, and `pckr` are provided via
+# `tskmstr`, `thatch`, `vdiff-nvim`, `vdiff`, `pckr`, and `pingu` are provided via
 # extraSpecialArgs when this repo's flake builds the home config. Consumers that
 # import this module directly (e.g. the system-wide nixos-configs flake) may not
 # provide them, so they default to null and are skipped.
-{ config, pkgs, lib, tskmstr ? null, thatch ? null, vdiff-nvim ? null, vdiff ? null, pckr ? null, ... }:
+{ config, pkgs, lib, tskmstr ? null, thatch ? null, vdiff-nvim ? null, vdiff ? null, pckr ? null, pingu ? null, ... }:
 
 let
   j = import ../pkgs/j.nix { inherit pkgs; };
@@ -49,11 +49,19 @@ let
   pckrPackages = lib.warnIf (pckr == null)
     "pckr not provided (imported without extraSpecialArgs) — omitting it from home.packages"
     (lib.optional (pckr != null) pckr.packages.${pkgs.system}.default);
+  # pingu is passed via extraSpecialArgs; skip it when a consumer imports this
+  # module without providing it (see the default above). The pingu flake only
+  # defines aarch64-darwin outputs, so it is also skipped on every other
+  # platform; without that guard jowi@nixos fails to evaluate.
+  pinguEnabled = pingu != null && pkgs.stdenv.hostPlatform.isDarwin;
+  pinguPackages = lib.warnIf (pingu == null)
+    "pingu not provided (imported without extraSpecialArgs) — omitting it from home.packages"
+    (lib.optional pinguEnabled pingu.packages.${pkgs.system}.default);
 in
 {
   home.stateVersion = "24.05";
 
-  home.packages = graphifyPackages ++ tskmstrPackages ++ thatchPackages ++ vdiffPackages ++ pckrPackages ++ [
+  home.packages = graphifyPackages ++ tskmstrPackages ++ thatchPackages ++ vdiffPackages ++ pckrPackages ++ pinguPackages ++ [
     j
     pkgs.ripgrep
     pkgs.fzf
