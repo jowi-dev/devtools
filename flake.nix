@@ -23,9 +23,13 @@
     vdiff.url = "github:jowi-dev/vdiff";
 
     pckr.url = "github:jowi-dev/pckr";
+
+    # pingu: notification daemon that replaces peon-ping. Its flake only
+    # defines aarch64-darwin outputs; nix/home/common.nix guards it with isDarwin.
+    pingu.url = "github:jowi-dev/pingu";
   };
 
-  outputs = { self, nixpkgs, home-manager, tskmstr, thatch, vdiff-nvim, vdiff, pckr, ... }:
+  outputs = { self, nixpkgs, home-manager, tskmstr, thatch, vdiff-nvim, vdiff, pckr, pingu, ... }:
     let
       systems = {
         darwin = "aarch64-darwin";
@@ -57,7 +61,7 @@
       homeConfigurations = {
         "jowi@darwin" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${systems.darwin};
-          extraSpecialArgs = { inherit tskmstr thatch vdiff-nvim vdiff pckr; };
+          extraSpecialArgs = { inherit tskmstr thatch vdiff-nvim vdiff pckr pingu; };
           modules = commonModules ++ [
             {
               home.username = "jowi";
@@ -68,7 +72,7 @@
 
         "jowi@nixos" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${systems.nixos};
-          extraSpecialArgs = { inherit tskmstr thatch vdiff-nvim vdiff pckr; };
+          extraSpecialArgs = { inherit tskmstr thatch vdiff-nvim vdiff pckr pingu; };
           modules = commonModules ++ [
             {
               home.username = "jowi";
