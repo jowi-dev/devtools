@@ -137,6 +137,19 @@ in
         || warnEcho "thatch setup failed — run 'thatch setup --claude --plugin --global' manually"
     '');
 
+  # Install pingu's LaunchAgent (~/Library/LaunchAgents/dev.jowi.pingud.plist)
+  # on every activation. The agent runs the pingud that sits next to the pingu
+  # binary that ran `install`, so this calls pingu through the profile path
+  # (~/.nix-profile/bin), which stays put across rebuilds. A /nix/store path
+  # would break the agent once garbage collection deletes it. `pingu install`
+  # replaces an existing agent, so rerunning it is safe. Failure warns rather
+  # than aborting activation.
+  home.activation.pinguInstall = lib.mkIf pinguEnabled
+    (lib.hm.dag.entryAfter [ "writeBoundary" "installPackages" "linkGeneration" ] ''
+      run "${config.home.profileDirectory}/bin/pingu" install \
+        || warnEcho "pingu install failed — run '${config.home.profileDirectory}/bin/pingu install' manually"
+    '');
+
   # Neovim — most plugins come from nixpkgs (pkgs.vimPlugins below). Two are
   # built from source instead: nvim-tag-stack is plain files committed
   # directly in this repo (nvim/pack/plugins/start/nvim-tag-stack), and
