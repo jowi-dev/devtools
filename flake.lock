@@ -173,11 +173,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797949463,
-        "narHash": "sha256-1orlKD+Yhu1EYiTJxYvHP2xWQ6uDF+qyEm2f08GcT8A=",
+        "lastModified": 1797971834,
+        "narHash": "sha256-XDMz1eTqbDHTAZFC1/qRZMNSuzUcAHU3J0OrH8ItbaU=",
         "owner": "jowi-dev",
         "repo": "pckr",
-        "rev": "564ade93cbd9c1ff7de9d413c6c111b52a26bd70",
+        "rev": "5fec0827203a1f799d2bb61b425d176a8dd74f45",
         "type": "github"
       },
       "original": {
