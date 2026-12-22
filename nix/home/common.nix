@@ -32,7 +32,7 @@ let
   # with "hash mismatch in fixed-output derivation ...thatch-node-modules...",
   # copy the "got:" hash from the error over the matching entry below.
   thatchDepsHash = {
-    x86_64-linux = "sha256-qK637FdPHnOdj/GEN/Ws8X8XWk+dLmiRTr5o6mzJ8qo=";
+    x86_64-linux = "sha256-grDJzI1LaWBlWgNPOLorVwUP/4SzfAnwHiXhJ4bOnNI=";
     aarch64-darwin = "sha256-A5M5TPkY4l5QAQAhi6r6AMNfrTOOlJed8HbcxI1OYMg=";
   };
   thatchPackages = lib.warnIf (thatch == null)
