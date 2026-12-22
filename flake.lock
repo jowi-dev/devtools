@@ -192,11 +192,11 @@
         "nixpkgs-swift": "nixpkgs-swift"
       },
       "locked": {
-        "lastModified": 1797976700,
-        "narHash": "sha256-Kh7zzarnioB5tj4JS/aeH5KCABvGDEJNm9VHlaRVjAI=",
+        "lastModified": 1797980354,
+        "narHash": "sha256-W58nUHLc5fA5pnPt4nQpe5bRMe2uZUF97PKy8g+UaMk=",
         "owner": "jowi-dev",
         "repo": "pingu",
-        "rev": "0bdf7b8fd2835ca27dc4945e56c902251ef9ebe6",
+        "rev": "c9f5297ae9eda6a9730fd57c7b7a2c8b70c95865",
         "type": "github"
       },
       "original": {
