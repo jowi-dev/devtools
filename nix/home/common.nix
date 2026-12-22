@@ -135,19 +135,37 @@ in
         || warnEcho "thatch setup failed — run 'thatch setup --claude --plugin --global' manually"
     '');
 
-  # Install pingud as a service on every activation: a LaunchAgent
-  # (~/Library/LaunchAgents/dev.jowi.pingud.plist) on macOS, or a systemd user
-  # unit (~/.config/systemd/user/pingud.service) on Linux. The service runs the pingud that sits next to the pingu
-  # binary that ran `install`, so this calls pingu through the profile path
-  # (~/.nix-profile/bin), which stays put across rebuilds. A /nix/store path
-  # would break the agent once garbage collection deletes it. `pingu install`
-  # replaces an existing service, so rerunning it is safe. Failure warns rather
-  # than aborting activation.
-  home.activation.pinguInstall = lib.mkIf pinguEnabled
+  # On macOS, install pingu's LaunchAgent
+  # (~/Library/LaunchAgents/dev.jowi.pingud.plist) on every activation. The
+  # agent runs the pingud that sits next to the pingu binary that ran
+  # `install`, so this calls pingu through the profile path, which stays put
+  # across rebuilds. A /nix/store path would break the agent once garbage
+  # collection deletes it. `pingu install` replaces an existing agent, so
+  # rerunning it is safe. Failure warns rather than aborting activation.
+  home.activation.pinguInstall = lib.mkIf (pinguEnabled && pkgs.stdenv.hostPlatform.isDarwin)
     (lib.hm.dag.entryAfter [ "writeBoundary" "installPackages" "linkGeneration" ] ''
       run "${config.home.profileDirectory}/bin/pingu" install \
         || warnEcho "pingu install failed — run '${config.home.profileDirectory}/bin/pingu install' manually"
     '');
+
+  # On Linux, home-manager owns pingud's systemd user unit instead of
+  # `pingu install`. Under the NixOS home-manager module, activation runs
+  # with no systemctl on PATH, so `pingu install` cannot enable or start the
+  # unit. home-manager's own reloadSystemd step starts the unit, and restarts
+  # it when the store path changes. The unit matches the one `pingu install`
+  # writes.
+  systemd.user.services.pingud = lib.mkIf (pinguEnabled && pkgs.stdenv.hostPlatform.isLinux) {
+    Unit = {
+      Description = "pingu notification daemon";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pingu.packages.${pkgs.system}.default}/bin/pingud";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
 
   # Neovim — most plugins come from nixpkgs (pkgs.vimPlugins below). Two are
   # built from source instead: nvim-tag-stack is plain files committed
