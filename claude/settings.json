@@ -113,9 +113,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10,
-            "async": true
+            "command": "pingu hook claude"
           }
         ]
       },
@@ -136,9 +134,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10,
-            "async": true
+            "command": "pingu hook claude"
           }
         ]
       }
@@ -161,9 +157,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10,
-            "async": true
+            "command": "pingu hook claude"
           }
         ]
       }
@@ -174,9 +168,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10,
-            "async": true
+            "command": "pingu hook claude"
           }
         ]
       }
@@ -199,9 +191,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10,
-            "async": true
+            "command": "pingu hook claude"
           }
         ]
       },
@@ -231,8 +221,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10
+            "command": "pingu hook claude"
           }
         ]
       }
@@ -243,9 +232,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10,
-            "async": true
+            "command": "pingu hook claude"
           }
         ]
       },
@@ -255,19 +242,6 @@
             "type": "command",
             "command": "~/.local/share/tskmstr/hooks/tm-usage.sh",
             "timeout": 30
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10,
-            "async": true
           }
         ]
       }
@@ -284,27 +258,6 @@
       }
     ],
     "UserPromptSubmit": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/peon-ping/peon.sh",
-            "timeout": 10,
-            "async": true
-          }
-        ]
-      },
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/peon-ping/scripts/hook-handle-use.sh",
-            "timeout": 5
-          }
-        ]
-      },
       {
         "matcher": "",
         "hooks": [
