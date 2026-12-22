@@ -24,8 +24,8 @@
 
     pckr.url = "github:jowi-dev/pckr";
 
-    # pingu: notification daemon that replaces peon-ping. Its flake only
-    # defines aarch64-darwin outputs; nix/home/common.nix guards it with isDarwin.
+    # pingu: notification daemon that replaces peon-ping. Its flake defines
+    # aarch64-darwin, x86_64-linux, and aarch64-linux outputs.
     pingu.url = "github:jowi-dev/pingu";
   };
 

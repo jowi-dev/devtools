@@ -32,7 +32,7 @@ let
   # with "hash mismatch in fixed-output derivation ...thatch-node-modules...",
   # copy the "got:" hash from the error over the matching entry below.
   thatchDepsHash = {
-    x86_64-linux = "sha256-qK637FdPHnOdj/GEN/Ws8X8XWk+dLmiRTr5o6mzJ8qo=";
+    x86_64-linux = "sha256-grDJzI1LaWBlWgNPOLorVwUP/4SzfAnwHiXhJ4bOnNI=";
     aarch64-darwin = "sha256-A5M5TPkY4l5QAQAhi6r6AMNfrTOOlJed8HbcxI1OYMg=";
   };
   thatchPackages = lib.warnIf (thatch == null)
@@ -50,10 +50,8 @@ let
     "pckr not provided (imported without extraSpecialArgs) — omitting it from home.packages"
     (lib.optional (pckr != null) pckr.packages.${pkgs.system}.default);
   # pingu is passed via extraSpecialArgs; skip it when a consumer imports this
-  # module without providing it (see the default above). The pingu flake only
-  # defines aarch64-darwin outputs, so it is also skipped on every other
-  # platform; without that guard jowi@nixos fails to evaluate.
-  pinguEnabled = pingu != null && pkgs.stdenv.hostPlatform.isDarwin;
+  # module without providing it (see the default above).
+  pinguEnabled = pingu != null;
   pinguPackages = lib.warnIf (pingu == null)
     "pingu not provided (imported without extraSpecialArgs) — omitting it from home.packages"
     (lib.optional pinguEnabled pingu.packages.${pkgs.system}.default);
@@ -137,12 +135,13 @@ in
         || warnEcho "thatch setup failed — run 'thatch setup --claude --plugin --global' manually"
     '');
 
-  # Install pingu's LaunchAgent (~/Library/LaunchAgents/dev.jowi.pingud.plist)
-  # on every activation. The agent runs the pingud that sits next to the pingu
+  # Install pingud as a service on every activation: a LaunchAgent
+  # (~/Library/LaunchAgents/dev.jowi.pingud.plist) on macOS, or a systemd user
+  # unit (~/.config/systemd/user/pingud.service) on Linux. The service runs the pingud that sits next to the pingu
   # binary that ran `install`, so this calls pingu through the profile path
   # (~/.nix-profile/bin), which stays put across rebuilds. A /nix/store path
   # would break the agent once garbage collection deletes it. `pingu install`
-  # replaces an existing agent, so rerunning it is safe. Failure warns rather
+  # replaces an existing service, so rerunning it is safe. Failure warns rather
   # than aborting activation.
   home.activation.pinguInstall = lib.mkIf pinguEnabled
     (lib.hm.dag.entryAfter [ "writeBoundary" "installPackages" "linkGeneration" ] ''
