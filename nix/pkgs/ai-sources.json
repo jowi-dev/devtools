@@ -13,15 +13,15 @@
     }
   },
   "opencode": {
-    "version": "2.2.5",
+    "version": "2.6.7",
     "platforms": {
       "aarch64-darwin": {
         "npmPackage": "@opencode/cli-darwin-arm64",
-        "hash": "sha512-UwGb2MIJqLSh4wfrkvqNiAohG1Wf5t96Nx7113QvmtCn5LGimmXYN0Tb1chD0mMRRdPvnUguevKRdwM0txZY1Q=="
+        "hash": "sha512-mgAUxpX7mVpQRyMUaEFw2/bZI6GiVSr56aCCEShJGHRB+AYIG9bZhj/+v4VCITClBbUVKxu8PV1Q6F2tWAYtHw=="
       },
       "x86_64-linux": {
         "npmPackage": "@opencode/cli-linux-x64",
-        "hash": "sha512-BkHAfTqNsg/qphyHNrnH+DGkOxZsGjamNpM5DvwoEvz7ZAPNw8mEbMXGTCDOAH+/+40Eqeie6KNZBZZQwPCjaA=="
+        "hash": "sha512-4pfpm0qmYurFPWJe30ev/hw6BTub0mgdLkBgqukTsQxwOh/DIF0erJsB0mSbT6VSMJS8i/ZyHlMOQVAvSfbvRA=="
       }
     }
   }
