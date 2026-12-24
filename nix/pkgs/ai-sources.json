@@ -1,14 +1,14 @@
 {
   "claude-code": {
-    "version": "2.1.318",
+    "version": "2.1.357",
     "platforms": {
       "aarch64-darwin": {
         "artifact": "darwin-arm64",
-        "sha256": "677a2ea7bf576cedd20e191d973914ed8a41796f53a63b1923381ddc4d5b5e7d"
+        "sha256": "c48f67bce7a56f3ee13922cb03cc0e5eaf5ced60bd23b4b367d9c77e6dc9d091"
       },
       "x86_64-linux": {
         "artifact": "linux-x64",
-        "sha256": "708c77b204db30086ff6f1ed34577bda03e1be74ced80557cbf7b54249ebf0bd"
+        "sha256": "13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62"
       }
     }
   },
