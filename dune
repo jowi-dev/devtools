@@ -14,6 +14,9 @@
  (name j)
  (public_name j)
  (modules :standard \ machine test_machine refresh_plan test_refresh_plan)
+ (foreign_stubs
+  (language c)
+  (names procargs_stubs))
  (libraries unix machine refresh_plan))
 
 (test

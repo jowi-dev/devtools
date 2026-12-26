@@ -11,6 +11,7 @@ let show_help () =
   print_endline "       j plan [view|list|save|YYYY-MM-DD]";
   print_endline "       j til <topic|list|search> [pattern]";
   print_endline "       j work [directory]";
+  print_endline "       j refresh [--dry-run]";
   print_endline "       j ex <dbg>";
   print_endline "       j remote <add|list|pull|deploy|ssh|flash|pull-key|discover> [args]";
   print_endline "       j sys <update [INPUT...]|rebuild|upgrade [INPUT...]>";
@@ -63,6 +64,11 @@ let show_help () =
   print_endline "                              Provision (if needed) + run headless Claude lane,";
   print_endline "                              detached by default (registers with `tm runs`);";
   print_endline "                              --fg runs synchronously in the foreground instead";
+  print_endline "";
+  print_endline "Refresh Command:";
+  print_endline "  refresh [--dry-run]         After `make switch`: resume idle Claude sessions in";
+  print_endline "                              their tmux panes, reload tmux config, restart tm";
+  print_endline "                              TUI panes, report swap and old-build processes";
   print_endline "";
   print_endline "Elixir Commands:";
   print_endline "  ex dbg                     Start IEx with pry debugger (iex --dbg pry -S mix)";
@@ -145,6 +151,7 @@ let () =
      as the retired OCaml reference implementation only. *)
   | "work" :: work_args ->
     Unix.execvp "tm" (Array.of_list ("tm" :: "work" :: work_args))
+  | "refresh" :: refresh_args -> Refresh.handle_command refresh_args
   | "ex" :: elixir_args -> Elixir.handle_command elixir_args
   | "remote" :: remote_args -> Remote.handle_command remote_args
   | "sys" :: sys_args -> System.handle_command sys_args
