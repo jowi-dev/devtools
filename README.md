@@ -102,6 +102,30 @@ j --force export starship
 j install
 ```
 
+### System Update and Rebuild (j sys)
+`j sys` updates and applies the system config for the machine it runs on.
+On NixOS it uses the nixos-configs flake (`$NIXOS_CONFIGS_ROOT`) and the
+`nixosConfigurations` entry named after the hostname. On macOS it uses this
+repo's `jowi@darwin` home-manager config.
+
+```bash
+# Update flake inputs (all of them if none are named).
+# On NixOS this also commits flake.lock in nixos-configs; pushing stays manual.
+j sys update [INPUT...]
+
+# Apply the config: `sudo nixos-rebuild switch --flake <root>#<host> --impure`
+# on NixOS, `make switch` on macOS
+j sys rebuild
+
+# Update, then rebuild
+j sys upgrade [INPUT...]
+```
+
+When the `gh` CLI is logged in, `j sys` passes its token to nix as
+`NIX_CONFIG="access-tokens = github.com=..."`, so private inputs such as
+polymer can be fetched. The token travels in the environment (through `sudo`
+with `--preserve-env`) and is never printed.
+
 ### Daily Planning & Logging
 Stay organized with markdown-based daily plans:
 
@@ -215,6 +239,7 @@ A custom OCaml-based CLI tool that provides:
 - **Daily planning**: Markdown-based daily logs with auto-templating
 - **TIL management**: Capture learnings with public/private workflow
 - **Project tools**: Fast search and file exploration
+- **System updates**: `j sys update|rebuild|upgrade` for the local NixOS host or Mac
 - **Automatic backups**: Never lose configuration changes
 - **Fish abbreviations**: Quick shortcuts for common workflows
 

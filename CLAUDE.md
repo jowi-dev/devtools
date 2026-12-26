@@ -51,6 +51,25 @@ j --force import <package>
 j install
 ```
 
+### System Update and Rebuild (j sys)
+```bash
+# Update flake inputs for this machine (all if none named).
+# NixOS: nixos-configs flake, commits flake.lock. macOS: devtools flake.
+j sys update [INPUT...]
+
+# Apply the config: nixos-rebuild switch for .#<hostname> (--impure) on
+# NixOS, make switch (jowi@darwin) on macOS
+j sys rebuild
+
+# Update, then rebuild
+j sys upgrade [INPUT...]
+```
+
+`j sys` passes the `gh auth token` to nix through `NIX_CONFIG` (and through
+`sudo --preserve-env=NIX_CONFIG`), so private inputs like polymer fetch. Its
+pure logic lives in `machine.ml` and is tested by `test_machine.ml`
+(`nix develop --command dune test`).
+
 ### Daily Planning & Logging
 ```bash
 # Edit today's plan
@@ -148,6 +167,9 @@ nix flake init -t .#odin          # Odin graphics development
 ```bash
 # Build the j CLI (dune build inside nix develop, copies binary to ./j)
 make j
+
+# Run the j CLI tests
+nix develop --command dune test
 
 # Upgrade Determinate Nix itself (sudo; not covered by make switch)
 make nix-upgrade
