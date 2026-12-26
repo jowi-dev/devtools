@@ -10,7 +10,7 @@ pkgs.ocamlPackages.buildDunePackage {
       let
         baseName = builtins.baseNameOf path;
       in
-      builtins.match ".*\\.ml$" baseName != null
+      builtins.match ".*\\.(ml|c)$" baseName != null
         || baseName == "dune"
         || baseName == "dune-project";
   };
