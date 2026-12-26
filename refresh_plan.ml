@@ -117,6 +117,28 @@ let decide_session ~self ~alive s =
 
 let split_nul s = String.split_on_char '\000' s |> List.filter (fun a -> a <> "")
 
+(* Decodes the macOS KERN_PROCARGS2 buffer: a little-endian int argc, the
+   exec path, NUL padding, argc NUL-terminated argv strings, and then the
+   environment, which is ignored. `ps` cannot be used instead because it
+   joins arguments with spaces and loses their boundaries. *)
+let parse_procargs2 buf =
+  let n = String.length buf in
+  if n < 4 then []
+  else
+    let argc =
+      Char.code buf.[0] lor (Char.code buf.[1] lsl 8)
+      lor (Char.code buf.[2] lsl 16) lor (Char.code buf.[3] lsl 24)
+    in
+    let rec skip_to_nul i = if i < n && buf.[i] <> '\000' then skip_to_nul (i + 1) else i in
+    let rec skip_nuls i = if i < n && buf.[i] = '\000' then skip_nuls (i + 1) else i in
+    let rec take k i acc =
+      if k = 0 || i >= n then List.rev acc
+      else
+        let j = skip_to_nul i in
+        take (k - 1) (j + 1) (String.sub buf i (j - i) :: acc)
+    in
+    take argc (skip_nuls (skip_to_nul 4)) []
+
 let kept_flag_names = [ "--model"; "--settings"; "--permission-mode"; "--plugin-dir" ]
 
 (* Keeps the flags a restarted session needs from the old argv and drops

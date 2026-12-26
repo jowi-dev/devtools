@@ -57,7 +57,13 @@ let () =
   check "resume argv"
     (resume_argv "sid" [ "--model"; "opus" ] = [ "claude"; "--resume"; "sid"; "--model"; "opus" ]);
   check "split_nul" (split_nul "a\000b c\000" = [ "a"; "b c" ]);
-  check "split_nul empty" (split_nul "" = [])
+  check "split_nul empty" (split_nul "" = []);
+  (* KERN_PROCARGS2: little-endian int argc, exec path, NUL padding, argv,
+     then the environment. *)
+  let buf = "\002\000\000\000/bin/claude\000\000\000claude\000a b\000HOME=/x\000" in
+  check "procargs2" (parse_procargs2 buf = [ "claude"; "a b" ]);
+  check "procargs2 empty" (parse_procargs2 "" = []);
+  check "procargs2 truncated" (parse_procargs2 "\005\000\000\000/bin/x\000\000x\000" = [ "x" ])
 
 (* Deciding what to do with each session *)
 let () =
