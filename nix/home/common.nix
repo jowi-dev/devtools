@@ -1,8 +1,8 @@
-# `tskmstr`, `thatch`, `vdiff-nvim`, `vdiff`, `pckr`, and `pingu` are provided via
+# `tskmstr`, `thatch`, `vdiff-nvim`, `vdiff`, `pckr`, `pingu`, and `polymer` are provided via
 # extraSpecialArgs when this repo's flake builds the home config. Consumers that
 # import this module directly (e.g. the system-wide nixos-configs flake) may not
 # provide them, so they default to null and are skipped.
-{ config, pkgs, lib, tskmstr ? null, thatch ? null, vdiff-nvim ? null, vdiff ? null, pckr ? null, pingu ? null, ... }:
+{ config, pkgs, lib, tskmstr ? null, thatch ? null, vdiff-nvim ? null, vdiff ? null, pckr ? null, pingu ? null, polymer ? null, ... }:
 
 let
   j = import ../pkgs/j.nix { inherit pkgs; };
@@ -55,11 +55,15 @@ let
   pinguPackages = lib.warnIf (pingu == null)
     "pingu not provided (imported without extraSpecialArgs) — omitting it from home.packages"
     (lib.optional pinguEnabled pingu.packages.${pkgs.system}.default);
+  # polymer is a Wayland compositor and builds only on Linux. It is passed only
+  # by the NixOS config, so a missing polymer is normal and not warned about.
+  polymerPackages = lib.optional (polymer != null && pkgs.stdenv.hostPlatform.isLinux)
+    polymer.packages.${pkgs.system}.default;
 in
 {
   home.stateVersion = "24.05";
 
-  home.packages = graphifyPackages ++ tskmstrPackages ++ thatchPackages ++ vdiffPackages ++ pckrPackages ++ pinguPackages ++ [
+  home.packages = graphifyPackages ++ tskmstrPackages ++ thatchPackages ++ vdiffPackages ++ pckrPackages ++ pinguPackages ++ polymerPackages ++ [
     j
     pkgs.ripgrep
     pkgs.fzf
