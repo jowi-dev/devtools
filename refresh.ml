@@ -1,7 +1,9 @@
 (* `j refresh`: after `make switch`, restart what still runs the old builds.
 
    1. Restarts idle Claude sessions in their tmux panes with
-      `claude --resume <sessionId>` and the flags they were started with.
+      `claude --resume <sessionId>`. Of the flags a session was started with,
+      only --model, --settings, --permission-mode and --plugin-dir carry over
+      (Refresh_plan.kept_flags); the restarted session loses any other flag.
    2. Reloads the tmux config on the running server.
    3. Restarts tm TUI panes (tm board, tm overview, tm runs watch).
    4. Reports swap use and processes still running old nix store paths.
