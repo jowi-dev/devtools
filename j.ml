@@ -13,6 +13,7 @@ let show_help () =
   print_endline "       j work [directory]";
   print_endline "       j ex <dbg>";
   print_endline "       j remote <add|list|pull|deploy|ssh|flash|pull-key|discover> [args]";
+  print_endline "       j sys <update [INPUT...]|rebuild|upgrade [INPUT...]>";
   print_endline "";
   print_endline "Config Commands:";
   print_endline "  import <package>  Copy config from system location to repo";
@@ -65,6 +66,14 @@ let show_help () =
   print_endline "";
   print_endline "Elixir Commands:";
   print_endline "  ex dbg                     Start IEx with pry debugger (iex --dbg pry -S mix)";
+  print_endline "";
+  print_endline "System Commands (this machine: NixOS host or macOS):";
+  print_endline "  sys update [INPUT...]      Update flake inputs (all if none given); on NixOS,";
+  print_endline "                             also commit flake.lock in nixos-configs";
+  print_endline "  sys rebuild                Apply the config: nixos-rebuild switch for this host";
+  print_endline "                             on NixOS, make switch (jowi@darwin) on macOS";
+  print_endline "  sys upgrade [INPUT...]     Run update, then rebuild";
+  print_endline "                             Uses the gh CLI token for private inputs when logged in";
   print_endline "";
   print_endline "Remote NixOS Commands:";
   print_endline "  remote add <name> <host> [user]  Register a remote NixOS machine";
@@ -138,6 +147,7 @@ let () =
     Unix.execvp "tm" (Array.of_list ("tm" :: "work" :: work_args))
   | "ex" :: elixir_args -> Elixir.handle_command elixir_args
   | "remote" :: remote_args -> Remote.handle_command remote_args
+  | "sys" :: sys_args -> System.handle_command sys_args
   | [action; package] -> Config.sync_config force_flag action package
   | _ ->
     print_endline "Error: Invalid arguments";
