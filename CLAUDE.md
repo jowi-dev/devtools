@@ -100,6 +100,22 @@ j project search [pattern]
 # Fish abbreviation: jps
 ```
 
+### Home tmux Session
+```bash
+# Create or attach the "home" session in ~ (windows: tm overview, thatch chat tail)
+j work home
+
+# Create it without attaching
+j work home --detach
+```
+
+`j work home` runs `scripts/home-session.sh`, which home-manager installs at
+`~/.config/tmux/scripts/`. Every other `j work` subcommand forwards to
+`tm work`. Test it with `bash scripts/tests/home-session-test.sh`. The test
+runs its own tmux server: it unsets `TMUX` and passes `-S` on every direct
+tmux call, because tmux reads `$TMUX` before `TMUX_TMPDIR`. Keep that
+isolation in any tmux test, or its `kill-server` kills the live server.
+
 ### AI Harness Updates (claude-code, opencode)
 ```bash
 # Bump both pins to the latest official upstream releases

@@ -51,6 +51,7 @@ let show_help () =
   print_endline "  til export <topic>         Polish and export TIL to public repo";
   print_endline "";
   print_endline "Work Commands:";
+  print_endline "  work home [--detach]        Start/attach the home session (tm overview, thatch chat)";
   print_endline "  work [directory]            Start/attach tmux session for directory (default: cwd)";
   print_endline "  work new <name> [branch]    Create worktree + tmux session";
   print_endline "  work remove <name>          Kill tmux session + remove worktree";
@@ -122,6 +123,14 @@ let () =
   | "project" :: project_args -> Project.handle_command project_args
   | "plan" :: plan_args -> Plan.handle_command plan_args
   | "til" :: til_args -> Til.handle_command til_args
+  (* The home session is devtools' own, so it matches before the tm
+     passthrough below. home-manager installs the script with the other
+     tmux scripts. *)
+  | "work" :: "home" :: home_args ->
+    let script =
+      Filename.concat (Sys.getenv "HOME") ".config/tmux/scripts/home-session.sh"
+    in
+    Unix.execvp "bash" (Array.of_list ("bash" :: script :: home_args))
   (* Cutover shim: the lane runner lives in tskmstr now (its
      docs/decisions/0002-runner-absorption.md). work.ml stays in this repo
      as the retired OCaml reference implementation only. *)
