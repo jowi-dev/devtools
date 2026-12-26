@@ -153,10 +153,16 @@ let restart_sessions plans =
     List.filter (fun r ->
       if reread_status r.session <> "idle" then (
         printf "  %s: became busy; left alone\n" r.pane; false)
-      else
-        tmux [ "set-option"; "-p"; "-t"; r.pane; "remain-on-exit"; "on" ]
-        && tmux [ "send-keys"; "-t"; r.pane; "-l"; "/exit" ]
-        && (Unix.sleepf 0.3; tmux [ "send-keys"; "-t"; r.pane; "Enter" ]))
+      else (
+        let sent =
+          tmux [ "set-option"; "-p"; "-t"; r.pane; "remain-on-exit"; "on" ]
+          && tmux [ "send-keys"; "-t"; r.pane; "-l"; "/exit" ]
+          && (Unix.sleepf 0.3; tmux [ "send-keys"; "-t"; r.pane; "Enter" ])
+        in
+        (* A pane dropped here is never relaunched, so unset the option now
+           or the pane would stay open as a dead pane when Claude later exits. *)
+        if not sent then ignore (tmux [ "set-option"; "-p"; "-t"; r.pane; "-u"; "remain-on-exit" ]);
+        sent))
       plans
   in
   let deadline = Unix.gettimeofday () +. exit_timeout in
