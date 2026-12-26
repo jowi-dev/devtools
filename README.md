@@ -153,6 +153,27 @@ j project search [pattern]
 j project explore
 ```
 
+### Home tmux Session
+The `home` session is the root of the session tree. Attach to it first, and
+come back to it between projects.
+
+```bash
+# Create the home session if needed, then attach (or switch, inside tmux)
+j work home
+
+# Create it without attaching
+j work home --detach
+```
+
+It starts in `~` with two windows. `overview` runs `tm overview`, the
+tskmstr queue of every agent lane. `chat` runs `thatch chat tail`, the
+cross-session agent chat log. Each command is typed into the window's shell,
+so quitting it leaves a shell behind. A machine without `tm` or `thatch`
+gets plain shells. The session does not set `@root_session`, so pckr's
+prefix+g behaves as it does in any root session. Every other `j work`
+subcommand forwards to `tm work`. The script is
+`scripts/home-session.sh`; its test is `scripts/tests/home-session-test.sh`.
+
 ### Development Templates
 Quick project initialization with pre-configured environments:
 
