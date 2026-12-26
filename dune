@@ -1,4 +1,16 @@
+; Pure machine-detection and command-building logic for `j sys`. It lives in
+; its own library so test_machine.ml can exercise it without the executable.
+(library
+ (name machine)
+ (modules machine))
+
 (executable
  (name j)
  (public_name j)
- (libraries unix))
+ (modules :standard \ machine test_machine)
+ (libraries unix machine))
+
+(test
+ (name test_machine)
+ (modules test_machine)
+ (libraries machine))
