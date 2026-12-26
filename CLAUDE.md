@@ -150,6 +150,8 @@ j refresh
 `test_refresh_plan.ml` (`nix develop --command dune test`). Before sending
 `/exit`, it sets `remain-on-exit` on the pane, because tm starts lane windows
 with Claude as the window's command and the window would otherwise close.
+It sends one Ctrl-C before `/exit` to clear any unsent draft in Claude's input
+box.
 On macOS it reads argv with the `KERN_PROCARGS2` sysctl (`procargs_stubs.c`);
 on Linux it reads `/proc/<pid>/cmdline`.
 

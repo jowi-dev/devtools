@@ -154,9 +154,16 @@ let restart_sessions plans =
       if reread_status r.session <> "idle" then (
         printf "  %s: became busy; left alone\n" r.pane; false)
       else (
+        (* An idle session can still hold an unsent draft in its input box,
+           which would turn "/exit" into "<draft>/exit" and send it as a
+           prompt. One C-c clears the whole draft, including multi-line
+           drafts; Escape is unsafe because a double Escape on an empty box
+           opens the Rewind menu. C-c on an empty box only arms "press
+           Ctrl-C again to exit", and typing "/exit" afterwards still exits. *)
         let sent =
           tmux [ "set-option"; "-p"; "-t"; r.pane; "remain-on-exit"; "on" ]
-          && tmux [ "send-keys"; "-t"; r.pane; "-l"; "/exit" ]
+          && tmux [ "send-keys"; "-t"; r.pane; "C-c" ]
+          && (Unix.sleepf 0.3; tmux [ "send-keys"; "-t"; r.pane; "-l"; "/exit" ])
           && (Unix.sleepf 0.3; tmux [ "send-keys"; "-t"; r.pane; "Enter" ])
         in
         (* A pane dropped here is never relaunched, so unset the option now
