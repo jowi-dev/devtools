@@ -61,7 +61,7 @@
       homeConfigurations = {
         "jowi@darwin" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${systems.darwin};
-          extraSpecialArgs = { inherit tskmstr thatch vdiff-nvim vdiff pckr pingu; };
+          extraSpecialArgs = { inherit tskmstr thatch vdiff-nvim vdiff pckr pingu; polymer = null; };
           modules = commonModules ++ [
             {
               home.username = "jowi";
@@ -72,7 +72,7 @@
 
         "jowi@nixos" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${systems.nixos};
-          extraSpecialArgs = { inherit tskmstr thatch vdiff-nvim vdiff pckr pingu; };
+          extraSpecialArgs = { inherit tskmstr thatch vdiff-nvim vdiff pckr pingu; polymer = null; };
           modules = commonModules ++ [
             {
               home.username = "jowi";
