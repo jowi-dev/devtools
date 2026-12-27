@@ -4,13 +4,27 @@
  (name machine)
  (modules machine))
 
+; Pure planning logic for `j refresh` lives in its own library so
+; test_refresh_plan.ml can exercise it without the executable.
+(library
+ (name refresh_plan)
+ (modules refresh_plan))
+
 (executable
  (name j)
  (public_name j)
- (modules :standard \ machine test_machine)
- (libraries unix machine))
+ (modules :standard \ machine test_machine refresh_plan test_refresh_plan)
+ (foreign_stubs
+  (language c)
+  (names procargs_stubs))
+ (libraries unix machine refresh_plan))
 
 (test
  (name test_machine)
  (modules test_machine)
  (libraries machine))
+
+(test
+ (name test_refresh_plan)
+ (modules test_refresh_plan)
+ (libraries refresh_plan))

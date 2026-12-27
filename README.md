@@ -198,6 +198,22 @@ prefix+g behaves as it does in any root session. Every other `j work`
 subcommand forwards to `tm work`. The script is
 `scripts/home-session.sh`; its test is `scripts/tests/home-session-test.sh`.
 
+### Refreshing After `make switch`
+Running Claude sessions, the tmux server, and `tm` TUIs keep running the old
+builds after a switch. `j refresh` restarts them:
+
+```bash
+# Show what would be restarted, change nothing
+j refresh --dry-run
+
+# Resume idle Claude sessions in their tmux panes, reload the tmux config,
+# restart tm board/overview/runs-watch panes, report swap and old-build processes
+j refresh
+```
+
+Busy sessions, the session running `j refresh`, and sessions outside tmux are
+skipped and listed.
+
 ### Development Templates
 Quick project initialization with pre-configured environments:
 
@@ -240,6 +256,7 @@ A custom OCaml-based CLI tool that provides:
 - **TIL management**: Capture learnings with public/private workflow
 - **Project tools**: Fast search and file exploration
 - **System updates**: `j sys update|rebuild|upgrade` for the local NixOS host or Mac
+- **Post-switch refresh**: `j refresh` resumes stale Claude sessions and tm TUIs
 - **Automatic backups**: Never lose configuration changes
 - **Fish abbreviations**: Quick shortcuts for common workflows
 
