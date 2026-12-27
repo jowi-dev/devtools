@@ -1,7 +1,8 @@
 # `tskmstr`, `thatch`, `vdiff-nvim`, `vdiff`, `pckr`, `pingu`, and `polymer` are provided via
-# extraSpecialArgs when this repo's flake builds the home config. Consumers that
-# import this module directly (e.g. the system-wide nixos-configs flake) may not
-# provide them, so they default to null and are skipped.
+# extraSpecialArgs. The module system ignores the `? null` defaults below: it
+# fails with "attribute missing" when a named argument is absent. Every consumer
+# (this flake's homeConfigurations, the nixos-configs flake) must pass each one,
+# using null for an input it does not have. A null input is skipped.
 { config, pkgs, lib, tskmstr ? null, thatch ? null, vdiff-nvim ? null, vdiff ? null, pckr ? null, pingu ? null, polymer ? null, ... }:
 
 let
