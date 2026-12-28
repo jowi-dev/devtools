@@ -192,11 +192,11 @@
         "nixpkgs-swift": "nixpkgs-swift"
       },
       "locked": {
-        "lastModified": 1797980354,
-        "narHash": "sha256-W58nUHLc5fA5pnPt4nQpe5bRMe2uZUF97PKy8g+UaMk=",
+        "lastModified": 1798407079,
+        "narHash": "sha256-t0MA6xnfTeUIDxENoFLyRmkggPLoVSAg6JRL8sA/Z9Q=",
         "owner": "jowi-dev",
         "repo": "pingu",
-        "rev": "c9f5297ae9eda6a9730fd57c7b7a2c8b70c95865",
+        "rev": "6c156c1379196292c015be91cc6d7aa93768b0c7",
         "type": "github"
       },
       "original": {
@@ -272,11 +272,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1795114117,
-        "narHash": "sha256-wdB7G6qL7xT0HeFYpYMvT18ZRMmZWJDELkYKNNttrC8=",
+        "lastModified": 1798399176,
+        "narHash": "sha256-F1wmtz6tpLYde8QlpI8DKatL5N+8frhDr7swaeiJL6A=",
         "owner": "jowi-dev",
         "repo": "tskmstr",
-        "rev": "23db3e198cb00f13cf52ee80a9b3df27dcdeb9b2",
+        "rev": "2a3dd0e98b6a7ae1d06bfc067eebc0d9af202954",
         "type": "github"
       },
       "original": {
